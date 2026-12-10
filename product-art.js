@@ -20,6 +20,6 @@
  window.productArt=(name,variant='')=>{
   const v=items[norm(name)];if(!v)return '';const posX=v.cols===3?v.col*50:v.col*100,posY=v.row*100;
   const flavor = v.flavor || v.sheet;
-  return `<div class="product-art texture-${v.texture} ${variant}" data-flavor="${flavor}" role="img" aria-label="${esc(name)} soft serve in a waffle cone" style="--product-bg:${v.bg};--product-ink:${v.ink};--sheet:url('assets/motion/${v.sheet}-atlas.png');--sheet-size:${v.cols*100}% 200%;--sheet-position:${posX}% ${posY}%"><div class="flavor-texture" aria-hidden="true"></div><div class="product-halo" aria-hidden="true"></div><div class="product-shadow" aria-hidden="true"></div><img class="product-serving cone-serving" src="/assets/flavor-cones/${flavor}.webp" alt="" loading="lazy"></div>`;
+  return `<div class="product-art texture-${v.texture} ${variant}" data-flavor="${flavor}" role="img" aria-label="${esc(name)} soft serve in a waffle cone" style="--product-bg:${v.bg};--product-ink:${v.ink};--sheet:url('assets/motion/${v.sheet}-atlas.png');--sheet-size:${v.cols*100}% 200%;--sheet-position:${posX}% ${posY}%"><div class="flavor-texture" aria-hidden="true"></div><div class="product-halo" aria-hidden="true"></div><div class="product-shadow" aria-hidden="true"></div><img class="product-serving cone-serving" src="assets/flavor-cones/${flavor}.webp" alt="" loading="lazy"></div>`;
  };
 })();

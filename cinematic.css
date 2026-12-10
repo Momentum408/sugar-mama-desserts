@@ -52,7 +52,7 @@ body{background:#140f13;color:#fff4ec;font-size:16px}.section-space{padding:72px
   position: absolute;
   inset: 49% 0 auto;
   z-index: 0;
-  transform: translateY(-50%);
+  transform: translateY(calc(-50% + var(--type-offset,0px)));
   pointer-events: none;
   text-align: center;
   text-transform: uppercase;
@@ -62,7 +62,18 @@ body{background:#140f13;color:#fff4ec;font-size:16px}.section-space{padding:72px
 }
 .flavor-type[data-flavor="lychee"] { --type-width: 22vw }
 .flavor-type:is([data-flavor="mango"],[data-flavor="dragonfruit"],[data-flavor="durian"]) { --type-width: 28vw }
-.flavor-type > span { display:block; white-space:nowrap }
+ .flavor-type > span { display:block; white-space:nowrap }
+.flavor-letter { position:relative; display:inline-block }
+.flavor-letter i { display:none }
+.flavor-type[data-dissolving="true"] .flavor-letter { color:transparent }
+.flavor-type[data-dissolving="true"] .flavor-letter i {
+  position:absolute;
+  inset:0;
+  display:block;
+  font-style:normal;
+  color:#fff0db;
+  transform:translate(calc(var(--dx)*var(--scatter)),calc(var(--dy)*var(--scatter))) rotate(calc(var(--turn)*var(--scatter)));
+}
 .motion-art .motion-poster {
   object-fit: contain;
   width: 40%;

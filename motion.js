@@ -1,4 +1,4 @@
-import { ingredientPose } from './ingredient-motion.js?v=orbit-1';
+import { ingredientPose } from './ingredient-motion.js';
 // Photographic fruit follows 3D paths with perspective projection and depth sorting.
 // Canvas2D keeps the complete sequence available on devices without WebGL.
 const journey=document.querySelector('#scoop-journey'),stage=journey.querySelector('.motion-stage'),art=document.querySelector('#motion-art');
@@ -80,6 +80,33 @@ function updateCopy(s){const f=flavors[s.index],key=s.intro?'intro':s.end?'end':
  document.querySelectorAll('[data-scene]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s.index)));
 }
 function sprite(image,q,x,y,size,angle=0,alpha=1,aspect=1){if(!image?.naturalWidth||alpha<=0)return;ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(aspect,1);ctx.globalAlpha=alpha;const w=image.naturalWidth/2,h=image.naturalHeight/2;ctx.drawImage(image,(q%2)*w,Math.floor(q/2)*h,w,h,-size/2,-size/2,size,size);ctx.restore();}
+// A boundary remembers which flavor the visitor approached from. Reversing halfway
+// through scrubs the same handoff, while a fresh backward crossing sends fruit outward.
+let lastPosition = 0, activeBoundary = null, direction = 1;
+function fruitLayers(position) {
+  const boundary = Math.round(position);
+  const withinChange = boundary > 0 && boundary < flavors.length && Math.abs(position - boundary) < .19;
+  if (withinChange && !reduced) {
+    if (activeBoundary !== boundary) {
+      direction = position >= lastPosition ? 1 : -1;
+      activeBoundary = boundary;
+    }
+    lastPosition = position;
+    const time = clamp(.5 + direction * (position - boundary) / .38);
+    const lower = boundary - 1, upper = boundary;
+    const from = direction > 0 ? lower : upper;
+    const to = direction > 0 ? upper : lower;
+    return [
+      {index:from, arrival:1, departure:smooth(0,.90,time)},
+      {index:to, arrival:smooth(.12,1,time), departure:0}
+    ];
+  }
+  activeBoundary = null;
+  lastPosition = position;
+  const index = Math.min(flavors.length - 1, Math.floor(position));
+  return [{index, arrival:1, departure:reduced ? 0 : smooth(4.72,4.99,position)}];
+}
+
 function drawScene(s) {
   if (!W || !H) return;
   const mobile = innerWidth <= 700;
@@ -87,15 +114,19 @@ function drawScene(s) {
   const unit = mobile ? Math.min(W/720,H/620)*1.10
     : Math.min(W/720*1.22,H/790*1.22,(H-130)/539);
   const verticalOrigin = mobile ? H/2-390*unit : (H-110-539*unit)/2-90*unit;
+  const halfWidth = stage.clientWidth / (2 * unit);
   const currentFlavor = flavors[s.index];
-  const atlas = asset(currentFlavor.id);
-  const cells = currentFlavor.id === 'durian' ? [2,1,2,1,3,3] : [2,1,2,1,2,1];
-  const phase = reduced ? .36 : s.t;
-  const particles = cells.map((cell, i) => {
-    const size = (cell === 3 ? 160 : 146) * (mobile ? .92 : .86);
-    const pose = ingredientPose(i, size, phase, currentFlavor.path, mobile ? .72 : 1, s.index === 0);
-    return {...pose, cell, atlas};
-  }).filter(piece => piece.alpha > .001);
+  const particles = [];
+  for (const layer of fruitLayers(position)) {
+    const flavor = flavors[layer.index], atlas = asset(flavor.id);
+    const cells = flavor.id === 'durian' ? [3,1,2,3] : [2,1,1,2];
+    const phase = reduced ? .32 : clamp(position - layer.index);
+    cells.forEach((cell,i) => {
+      const size = (cell === 3 ? 161 : 136) * (mobile ? .80 : 1);
+      const pose = ingredientPose(i, size, phase, layer.arrival, layer.departure, halfWidth);
+      if (pose.alpha > .001) particles.push({...pose, cell, atlas});
+    });
+  }
   particles.sort((a,b) => a.z - b.z);
   const drawFruit = p => sprite(p.atlas,p.cell,p.x,p.y,p.size,p.rotation,p.alpha,p.aspect);
   ctx.clearRect(0,0,W,H);

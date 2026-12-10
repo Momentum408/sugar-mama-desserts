@@ -1,4 +1,4 @@
-import { ingredientPose } from '../ingredient-motion.js?v=orbit-1';
+import { ingredientPose } from '../ingredient-motion.js';
 import {flavors,sheetURL} from './flavors.js?v=weekly-2';
 const fruitSpecs=[['Raspberry Lychee','lychee',[61,59,610,616]],['Fresh Durian','durian',[66,80,576,579]],['Fresh Mango','mango',[55,78,601,591]],['Signature Strawberry','strawberry',[34,45,620,600]],['Pomegranate Dragonfruit Sorbet','dragonfruit',[53,71,590,604]]];
 const fruitColors={durian:'#eeead5',mango:'#f8e6b5',strawberry:'#f4dce3',dragonfruit:'#efd3e5',lychee:'#f2e1e7'};
@@ -7,7 +7,7 @@ const images=new Map();const media=matchMedia('(prefers-reduced-motion: reduce)'
 const mounted=new Map();let frame=0;
 function request(){if(!frame&&!document.hidden)frame=requestAnimationFrame(tick)}
 function asset(sheet){if(images.has(sheet))return images.get(sheet);const img=new Image();images.set(sheet,img);img.onload=request;img.src=sheetURL(sheet);return img;}
-const clamp = n => Math.max(0, Math.min(1,n));
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 function mount(card){const name=card.querySelector('h4').textContent,f=all.find(f=>f.name===name),poster=card.querySelector('.product-art');if(!f||!poster)return;const art=document.createElement('div');art.className='menu-motion';art.dataset.flavor=f.id;const canvas=document.createElement('canvas');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',name+' soft serve with its ingredients');art.append(canvas);poster.replaceWith(art);const ctx=canvas.getContext('2d');if(!ctx)return;let W=0,H=0,active=false,replay=0;
 function drawIngredient(p){const img=asset(p.sheet);if(!img.naturalWidth||p.alpha<=.001)return;const cw=img.naturalWidth/p.cols,ch=img.naturalHeight/p.rows,pad=Math.min(cw,ch)*.012;ctx.save();ctx.globalAlpha=p.alpha;ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.scale(p.aspect,1);ctx.drawImage(img,p.cell%p.cols*cw+pad,Math.floor(p.cell/p.cols)*ch+pad,cw-pad*2,ch-pad*2,-p.size/2,-p.size/2,p.size,p.size);ctx.restore()}
 function render(now) {
@@ -33,7 +33,7 @@ function render(now) {
   ctx.scale(unit,unit);
   const pieces = f.ingredients.map((ingredient,i) => ({
     ...ingredient,
-    ...ingredientPose(i,ingredient.size*.90,phase,0,.8)
+    ...ingredientPose(i,ingredient.size*.88,phase,smooth(0,.24,phase),smooth(.64,1,phase),W/(2*unit))
   })).sort((a,b) => a.z-b.z);
   pieces.filter(p => p.z<0).forEach(drawIngredient);
   window.drawSoftServe(ctx,f.id);

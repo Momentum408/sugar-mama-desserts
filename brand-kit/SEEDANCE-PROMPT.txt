@@ -1,0 +1,49 @@
+SUGAR MAMA DESSERTS — BRIGHT LOGO REVEAL
+Prepared October 22, 2026
+
+DELIVERABLES
+keyframe-01.png — opening, 0 seconds: centered logo, warm vanilla background, a small pink ribbon.
+keyframe-02.png — energy peak, approximately 3.5 seconds: colorful orbit around the logo.
+keyframe-03.png — final brand hold, 6–8 seconds: settled rainbow halo and platform.
+original-header-logo.JPEG — original 288 × 229 website asset, unchanged.
+prompts.txt — image generation prompts used for the three frames.
+
+RECOMMENDED CREATIVE SETTINGS
+8 seconds; landscape 16:9; 1080p if offered; gentle motion; a locked camera with a very slight push-in. These are creative targets, not a claim that every host offers identical settings. The PNGs are 1672 × 941 (approximately 16:9). Let the host fit them without stretching.
+
+IMAGE ASSIGNMENT
+Image 1 = keyframe-01.png, the opening composition.
+Image 2 = keyframe-02.png, the middle visual reference.
+Image 3 = keyframe-03.png, the final composition.
+Attach the original header logo as an additional identity reference if your host supports it.
+
+COPY-AND-PASTE MASTER PROMPT
+Create an 8-second premium confectionery brand reveal for Sugar Mama Desserts. Use Image 1 as the opening frame, Image 2 as the visual target for the middle of the animation, and Image 3 as the final frame. Preserve the central logo as one stable, rigid emblem throughout: the brunette woman in her white paper cap, pink shirt and dotted chocolate-brown apron, her raised ice-cream cone, the circular pink-and-brown seal, and the exact readable lettering “Sugar Mama” and “DESSERTS.” Keep the same logo scale, placement, facial appearance, drawing style and letter shapes across the shot.
+
+0–1.5 seconds: Begin with the quiet opening composition. A soft warm highlight glides around the circular seal. The small hot-pink ribbon lifts from the base. The logo stays front-facing and fully legible.
+1.5–4 seconds: The ribbon unfurls smoothly around the emblem, joined by glossy mango-yellow, mint-green and lavender gelato ribbons. They accelerate into a graceful orbit behind and beside the logo, matching Image 2. A few candy-like sprinkle glints trace the motion. Use fluid, weighty movement with restrained anticipation and soft easing. Keep the woman’s face, cone and all lettering unobstructed.
+4–6 seconds: The ribbons slow and flow outward into the balanced colorful halo and low curved platform of Image 3. Add one elegant light sweep and a subtle sparkle accent as the motion settles.
+6–8 seconds: Hold the final composition almost still. Keep the entire logo perfectly sharp and readable. Only a few tiny highlights shimmer. End on a clean, bright, memorable brand lockup.
+
+Warm vanilla studio background, vibrant saturated color, soft luminous lighting, premium glossy confectionery finish, polished retro-futuristic joy. Fixed frontal composition with an extremely gentle camera push-in of no more than 3%. One continuous shot, no cuts, no abrupt zooms or flashes. If audio is enabled, use a soft rising candy-like whoosh, a warm bright chime at the reveal, and a delicate sparkle finish. No speech or sung words.
+
+NEGATIVE / AVOID (append to the master prompt if there is no negative field)
+No misspelled, replaced, disappearing or added text. No new slogans, extra logos, watermarks, duplicate characters, extra hands or fingers. No changes to the mascot’s face, clothing or cone. No melting or stretching of the emblem. No camera orbit, mirrored lettering, flicker, strobe, violent splashes, dark background, visual clutter or ribbon covering the brand name. The logo remains rigid; only the surrounding ribbons and lighting animate.
+
+IF THE HOST OFFERS ONLY START AND END FRAME INPUTS
+Use frame 01 for start and frame 03 for end. Do not upload a three-panel contact sheet. Replace the first sentence of the master prompt with: “Create an 8-second continuous logo reveal from the supplied opening frame to the supplied final frame.” Describe the colorful mid-shot orbit in words; omit Image 2 references.
+
+IF YOU WANT MORE CONTROL OVER THE MIDDLE
+Generate two 4-second clips: 01 → 02, then 02 → 03. For the first clip, prompt the lift and orbit. For the second, prompt the settling halo and a final 1.5-second hold. Join on the matching frame in DaVinci Resolve, if that is your editor, and trim any duplicated still frame at the cut. Match frame rate to the actual generated clips. This is an editing fallback, not a claimed native Seedance integration with DaVinci Resolve.
+
+QUALITY NOTE
+The only website header logo found is a small 288 × 229 JPEG. The keyframes were created using built-in image generation and are polished interpretations; some mascot contours and lettering details were redrawn. They are not a pixel-exact master logo. For strict brand fidelity, obtain the original vector/high-resolution logo and replace the generated emblem as a locked graphic layer in the video editor. The website redesign itself uses the untouched original header logo.
+
+No video was generated or submitted to an external video service. These are the ready-to-submit frames and creative prompt.
+
+CAPABILITY REFERENCES
+ByteDance’s official Seedance 2.0 page confirms image, audio and video references:
+https://seed.bytedance.com/en/seedance2_0
+Leonardo’s Seedance 2.0 documentation illustrates start/end guidance and image references on that host:
+https://docs.leonardo.ai/docs/seedance-20
+The exact “DaVinci Seed Dance 2.0” host/interface was not supplied, so controls and image-count limits must be matched to the interface you use.

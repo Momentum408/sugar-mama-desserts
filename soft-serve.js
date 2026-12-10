@@ -6,7 +6,7 @@
       const image = new Image();
       images.set(id, image);
       image.onload = () => document.dispatchEvent(new Event('soft-serve-ready'));
-      image.src = '/assets/flavor-cones/' + id + '.webp';
+      image.src = 'assets/flavor-cones/' + id + '.webp';
     }
     return images.get(id);
   }
