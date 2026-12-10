@@ -31,7 +31,7 @@ body{background:#140f13;color:#fff4ec;font-size:16px}.section-space{padding:72px
 /* Flavor names are set like the reference's two-line editorial headlines. */
 @font-face {
   font-family: "Instrument Serif";
-  src: url("/assets/fonts/instrument-serif.ttf") format("truetype");
+  src: url("assets/fonts/instrument-serif.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -108,14 +108,14 @@ body{background:#140f13;color:#fff4ec;font-size:16px}.section-space{padding:72px
   .motion-chapter .motion-start { border:0; padding:4px 0; min-width:0 }
   .motion-chapter .motion-start span { margin-left:.5em }
 }
-[data-flavor="strawberry"] { --surface: url("/assets/flavor-backdrops/strawberry.webp"); --compact-surface: url("/assets/flavor-backdrops/strawberry-compact.webp") }
-[data-flavor="mango"] { --surface: url("/assets/flavor-backdrops/mango.webp"); --compact-surface: url("/assets/flavor-backdrops/mango-compact.webp") }
-[data-flavor="lychee"] { --surface: url("/assets/flavor-backdrops/lychee.webp"); --compact-surface: url("/assets/flavor-backdrops/lychee-compact.webp") }
-[data-flavor="dragonfruit"] { --surface: url("/assets/flavor-backdrops/dragonfruit.webp"); --compact-surface: url("/assets/flavor-backdrops/dragonfruit-compact.webp") }
-[data-flavor="durian"] { --surface: url("/assets/flavor-backdrops/durian.webp"); --compact-surface: url("/assets/flavor-backdrops/durian-compact.webp") }
-[data-flavor="sesame"] { --surface: url("/assets/flavor-backdrops/sesame.webp"); --compact-surface: url("/assets/flavor-backdrops/sesame-compact.webp") }
-[data-flavor="pumpkin"] { --surface: url("/assets/flavor-backdrops/pumpkin.webp"); --compact-surface: url("/assets/flavor-backdrops/pumpkin-compact.webp") }
-[data-flavor="chocolate"] { --surface: url("/assets/flavor-backdrops/chocolate.webp"); --compact-surface: url("/assets/flavor-backdrops/chocolate-compact.webp") }
-[data-flavor="cookies"] { --surface: url("/assets/flavor-backdrops/cookies.webp"); --compact-surface: url("/assets/flavor-backdrops/cookies-compact.webp") }
-[data-flavor="tea"] { --surface: url("/assets/flavor-backdrops/tea.webp"); --compact-surface: url("/assets/flavor-backdrops/tea-compact.webp") }
-[data-flavor="pistachio"] { --surface: url("/assets/flavor-backdrops/pistachio.webp"); --compact-surface: url("/assets/flavor-backdrops/pistachio-compact.webp") }
+[data-flavor="strawberry"] { --surface: url("assets/flavor-backdrops/strawberry.webp"); --compact-surface: url("assets/flavor-backdrops/strawberry-compact.webp") }
+[data-flavor="mango"] { --surface: url("assets/flavor-backdrops/mango.webp"); --compact-surface: url("assets/flavor-backdrops/mango-compact.webp") }
+[data-flavor="lychee"] { --surface: url("assets/flavor-backdrops/lychee.webp"); --compact-surface: url("assets/flavor-backdrops/lychee-compact.webp") }
+[data-flavor="dragonfruit"] { --surface: url("assets/flavor-backdrops/dragonfruit.webp"); --compact-surface: url("assets/flavor-backdrops/dragonfruit-compact.webp") }
+[data-flavor="durian"] { --surface: url("assets/flavor-backdrops/durian.webp"); --compact-surface: url("assets/flavor-backdrops/durian-compact.webp") }
+[data-flavor="sesame"] { --surface: url("assets/flavor-backdrops/sesame.webp"); --compact-surface: url("assets/flavor-backdrops/sesame-compact.webp") }
+[data-flavor="pumpkin"] { --surface: url("assets/flavor-backdrops/pumpkin.webp"); --compact-surface: url("assets/flavor-backdrops/pumpkin-compact.webp") }
+[data-flavor="chocolate"] { --surface: url("assets/flavor-backdrops/chocolate.webp"); --compact-surface: url("assets/flavor-backdrops/chocolate-compact.webp") }
+[data-flavor="cookies"] { --surface: url("assets/flavor-backdrops/cookies.webp"); --compact-surface: url("assets/flavor-backdrops/cookies-compact.webp") }
+[data-flavor="tea"] { --surface: url("assets/flavor-backdrops/tea.webp"); --compact-surface: url("assets/flavor-backdrops/tea-compact.webp") }
+[data-flavor="pistachio"] { --surface: url("assets/flavor-backdrops/pistachio.webp"); --compact-surface: url("assets/flavor-backdrops/pistachio-compact.webp") }
